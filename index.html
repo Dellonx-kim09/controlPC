@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>컨트롤피시 - 게임 좋아하는 학생들 오세요</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: 고급스러운 세리프/산세리프 조화 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: #070708;
+            color: #f4f4f5;
+        }
+        .font-display {
+            font-family: 'Noto Serif KR', serif;
+            letter-spacing: -0.02em;
+        }
+        .font-eng {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.2em;
+        }
+        .gold-glow {
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.22);
+        }
+        .gold-text {
+            background: linear-gradient(135deg, #FBF5B7 0%, #D4AF37 50%, #AA771C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-btn {
+            background: linear-gradient(135deg, #E5C158 0%, #C59B27 100%);
+        }
+        .gold-btn:hover {
+            background: linear-gradient(135deg, #F3D373 0%, #D4AF37 100%);
+        }
+        .bg-luxury-grid {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-zinc-950 overflow-x-hidden">
+
+    <!-- 상단 고정 네비게이션 -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b border-amber-500/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- 로고 -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl gold-btn flex items-center justify-center text-zinc-950 shadow-md group-hover:scale-105 transition-transform">
+                    <i data-lucide="crown" class="w-5 h-5 stroke-[2.2]"></i>
+                </div>
+                <span class="font-display text-2xl font-bold text-white">
+                    컨트롤<span class="gold-text">피시</span>
+                </span>
+            </a>
+
+            <!-- PC 메뉴 (메뉴 -> 오시는 길 -> 리뷰 -> 문의) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                <a href="#menu" class="hover:text-amber-400 transition-colors py-2">메뉴</a>
+                <a href="#location" class="hover:text-amber-400 transition-colors py-2">오시는 길</a>
+                <a href="#reviews" class="hover:text-amber-400 transition-colors py-2">리뷰</a>
+                <a href="#contact" class="hover:text-amber-400 transition-colors py-2">문의</a>
+            </nav>
+
+            <!-- 모바일 메뉴 버튼 -->
+            <button id="menu-toggle" aria-label="메뉴 열기" class="md:hidden p-2.5 rounded-xl bg-zinc-900/90 border border-amber-500/25 text-amber-300 hover:text-amber-200 active:scale-95 transition">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- 모바일 드롭다운 -->
+        <nav id="mobile-nav" class="hidden md:hidden bg-zinc-950/98 border-b border-amber-500/20 px-4 pt-2 pb-4 space-y-1">
+            <a href="#menu" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-900 hover:text-amber-400">메뉴</a>
+            <a href="#location" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-900 hover:text-amber-400">오시는 길</a>
+            <a href="#reviews" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-900 hover:text-amber-400">리뷰</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-900 hover:text-amber-400">문의</a>
+        </nav>
+    </header>
+
+    <!-- 첫 화면 (Hero) -->
+    <section id="home" class="relative pt-28 pb-20 md:pt-36 md:pb-28 px-4 sm:px-6 bg-luxury-grid overflow-hidden">
+        <!-- 배경 골드 은은한 조명 효과 -->
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[320px] sm:w-[600px] h-[300px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-950 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-medium mb-6 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span class="tracking-wide">PREMIUM GAMING LOUNGE · 학생 전용 VIP 아지트</span>
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-black text-white mb-5">
+                컨트롤<span class="gold-text">피시</span>
+            </h1>
+
+            <p class="text-2xl sm:text-4xl font-bold text-amber-100 mb-6 break-keep">
+                게임 좋아하는 학생들 오세요
+            </p>
+
+            <p class="max-w-lg mx-auto text-zinc-400 text-sm sm:text-base leading-relaxed mb-10 break-keep font-light">
+                품격 있는 블랙 &amp; 골드 인테리어와 압도적 하이엔드 사양의 만남. 방과 후 친구들과 함께 최상의 몰입감과 정성 가득한 다이닝을 경험하세요.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-2xl gold-btn text-zinc-950 font-bold text-base transition gold-glow flex items-center justify-center gap-2">
+                    <i data-lucide="utensils" class="w-5 h-5"></i>
+                    시그니처 메뉴 보기
+                </a>
+                <a href="#location" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-zinc-950 hover:bg-zinc-900 border border-amber-500/35 text-amber-200 font-semibold text-base transition flex items-center justify-center gap-2">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-amber-400"></i>
+                    오시는 길 확인
+                </a>
+            </div>
+
+            <!-- 핵심 특징 3가지 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-16 text-left">
+                <div class="p-5 rounded-2xl bg-zinc-950/90 border border-amber-500/20 flex items-center gap-4 hover:border-amber-500/40 transition">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="monitor" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-amber-50 font-bold text-sm sm:text-base">플래그십 게이밍 세팅</h2>
+                        <p class="text-zinc-400 text-xs sm:text-sm mt-0.5">초고주사율 모니터 및 풀옵션 구동</p>
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-zinc-950/90 border border-amber-500/20 flex items-center gap-4 hover:border-amber-500/40 transition">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-amber-50 font-bold text-sm sm:text-base">학생 맞춤 합리적 다이닝</h2>
+                        <p class="text-zinc-400 text-xs sm:text-sm mt-0.5">1,500원부터 누리는 셰프급 간식</p>
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-zinc-950/90 border border-amber-500/20 flex items-center gap-4 hover:border-amber-500/40 transition">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-amber-50 font-bold text-sm sm:text-base">프라이빗 팀 부스</h2>
+                        <p class="text-zinc-400 text-xs sm:text-sm mt-0.5">친구들과 집중하기 좋은 다인석</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. 메뉴 섹션 -->
+    <section id="menu" class="py-20 px-4 sm:px-6 bg-zinc-950/70 border-y border-amber-500/15">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="font-eng text-amber-400 font-semibold text-xs sm:text-sm uppercase">SIGNATURE DINING</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">컨트롤피시 인기 메뉴</h2>
+                <p class="text-zinc-400 mt-3 text-sm sm:text-base">좌석에서 주문하시면 갓 조리한 따뜻한 음식을 자리까지 정중히 모셔다 드립니다.</p>
+            </div>
+
+            <!-- 메뉴 카드 3종 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 1) 라면 -->
+                <div class="group rounded-3xl bg-black border border-amber-500/20 hover:border-amber-400/70 p-6 flex flex-col justify-between transition duration-300 shadow-xl">
+                    <div>
+                        <div class="relative h-44 rounded-2xl bg-zinc-900 border border-amber-500/15 overflow-hidden mb-5">
+                            <img src="https://images.unsplash.com/photo-1612927601601-6638404737ce?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                                 alt="라면"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x400/09090b/d4af37?text=라면';"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/85 backdrop-blur-sm border border-amber-400/40 text-amber-300 text-xs font-semibold">가성비 최고</span>
+                        </div>
+                        <div class="flex items-baseline justify-between mb-2">
+                            <h3 class="text-2xl font-bold text-white">라면</h3>
+                            <span class="text-2xl font-bold text-amber-400">1,500원</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-6 break-keep">
+                            피시방의 영원한 단짝! 꼬들꼬들하게 끓여낸 깊고 얼큰한 국물로 게임 집중력을 높여보세요.
+                        </p>
+                    </div>
+                    <button onclick="addItem('라면', 1500)" class="w-full py-3.5 rounded-xl bg-zinc-900 hover:bg-amber-400 text-amber-200 hover:text-zinc-950 font-bold text-sm border border-amber-500/30 hover:border-amber-400 transition flex items-center justify-center gap-2 active:scale-95">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        간식비 계산기에 담기
+                    </button>
+                </div>
+
+                <!-- 2) 소떡소떡 -->
+                <div class="group rounded-3xl bg-black border border-amber-500/20 hover:border-amber-400/70 p-6 flex flex-col justify-between transition duration-300 shadow-xl">
+                    <div>
+                        <div class="relative h-44 rounded-2xl bg-zinc-900 border border-amber-500/15 overflow-hidden mb-5">
+                            <img src="https://images.unsplash.com/photo-1750548006629-16f691ff97f6?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                                 alt="소떡소떡"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x400/09090b/d4af37?text=소떡소떡';"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/85 backdrop-blur-sm border border-amber-400/40 text-amber-300 text-xs font-semibold">인기 간식</span>
+                        </div>
+                        <div class="flex items-baseline justify-between mb-2">
+                            <h3 class="text-2xl font-bold text-white">소떡소떡</h3>
+                            <span class="text-2xl font-bold text-amber-400">3,000원</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-6 break-keep">
+                            쫄깃한 떡과 육즙 가득한 소시지에 달콤매콤 특제 소스를 듬뿍! 한 손으로 깔끔하게 즐기기 좋습니다.
+                        </p>
+                    </div>
+                    <button onclick="addItem('소떡소떡', 3000)" class="w-full py-3.5 rounded-xl bg-zinc-900 hover:bg-amber-400 text-amber-200 hover:text-zinc-950 font-bold text-sm border border-amber-500/30 hover:border-amber-400 transition flex items-center justify-center gap-2 active:scale-95">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        간식비 계산기에 담기
+                    </button>
+                </div>
+
+                <!-- 3) 치킨마요덮밥 -->
+                <div class="group rounded-3xl bg-black border border-amber-500/20 hover:border-amber-400/70 p-6 flex flex-col justify-between transition duration-300 shadow-xl">
+                    <div>
+                        <div class="relative h-44 rounded-2xl bg-zinc-900 border border-amber-500/15 overflow-hidden mb-5">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx6-Sp5xFqcb3-o3fvkqWXBCwxGRhIEJYYFasAQaRkAg&s=10"
+                                 alt="치킨마요덮밥"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x400/09090b/d4af37?text=치킨마요덮밥';"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/85 backdrop-blur-sm border border-amber-400/40 text-amber-300 text-xs font-semibold">든든 한끼</span>
+                        </div>
+                        <div class="flex items-baseline justify-between mb-2">
+                            <h3 class="text-2xl font-bold text-white">치킨마요덮밥</h3>
+                            <span class="text-2xl font-bold text-amber-400">5,000원</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-6 break-keep">
+                            바삭한 순살 치킨과 고소한 마요네즈, 특제 데리야끼 소스의 조화! 방과 후 든든한 한 끼로 완벽합니다.
+                        </p>
+                    </div>
+                    <button onclick="addItem('치킨마요덮밥', 5000)" class="w-full py-3.5 rounded-xl bg-zinc-900 hover:bg-amber-400 text-amber-200 hover:text-zinc-950 font-bold text-sm border border-amber-500/30 hover:border-amber-400 transition flex items-center justify-center gap-2 active:scale-95">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        간식비 계산기에 담기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 간식비 미리 계산기 -->
+            <div class="mt-8 p-6 rounded-3xl bg-black border border-amber-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+                <div>
+                    <div class="flex items-center gap-2 text-amber-400 font-bold text-sm mb-1">
+                        <i data-lucide="calculator" class="w-4 h-4"></i>
+                        <span>간식비 미리 계산기</span>
+                    </div>
+                    <p id="calc-list" class="text-zinc-300 text-sm">
+                        메뉴의 <strong class="text-amber-200">[간식비 계산기에 담기]</strong>를 눌러 예상 금액을 확인해 보세요.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-zinc-800">
+                    <div class="text-right">
+                        <span class="text-xs text-zinc-400 block">예상 합계</span>
+                        <span id="calc-total" class="text-2xl font-bold text-amber-400">0원</span>
+                    </div>
+                    <button onclick="clearCalc()" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-amber-200 text-xs font-bold border border-zinc-800 transition">
+                        초기화
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 오시는 길 섹션 -->
+    <section id="location" class="py-20 px-4 sm:px-6 bg-black">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="font-eng text-amber-400 font-semibold text-xs sm:text-sm uppercase">LOCATION</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">오시는 길</h2>
+                <p class="text-zinc-400 mt-3 text-sm sm:text-base">학교에서 도보로 가까운 거리, 품격 있는 블랙 &amp; 골드 컨트롤피시 간판을 찾아오세요.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 구글 지도 -->
+                <div class="lg:col-span-7 rounded-3xl bg-zinc-950 border border-amber-500/20 p-4 sm:p-6 flex flex-col justify-between shadow-xl">
+                    <div class="w-full rounded-2xl bg-black border border-amber-500/15 overflow-hidden [&_iframe]:w-full [&_iframe]:max-w-full [&_iframe]:block">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x3568e9002d05101f%3A0x1ee88dd70949d49!2zS0ZDIOu2gOyCsOuCqO2PrOygkA!5e0!3m2!1sko!2skr!4v1797212380456!5m2!1sko!2skr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm text-zinc-300 flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <strong id="address-text" class="text-amber-50">학생시 게임구 컨트롤로 12, 청춘빌딩 2층</strong>
+                        </span>
+                        <button onclick="copyAddr()" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-amber-500/30 text-amber-300 text-xs font-bold transition flex items-center gap-1.5 active:scale-95">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            주소 복사
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 이용 안내 -->
+                <div class="lg:col-span-5 rounded-3xl bg-zinc-950 border border-amber-500/20 p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-xl">
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-amber-50 font-bold text-base">운영 시간</h3>
+                                <p class="text-zinc-400 text-sm mt-1">연중무휴 24시간 운영</p>
+                                <p class="text-amber-400/90 text-xs mt-1 font-medium">※ 청소년은 관련 법령에 따라 밤 10시까지 이용 가능합니다.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-amber-50 font-bold text-base">찾아오는 길</h3>
+                                <p class="text-zinc-400 text-sm mt-1 leading-relaxed break-keep">
+                                    학교 정문에서 사거리 방향으로 직진 후 편의점 맞은편 건물 2층으로 올라오세요.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="backpack" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-amber-50 font-bold text-base">학생 편의 시설</h3>
+                                <p class="text-zinc-400 text-sm mt-1">책가방 전용 보관함 · 전 좌석 초고속 충전 케이블 완비</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="w-full py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-amber-500/30 text-amber-200 font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <span>단체석 / 기타 문의하기</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4 text-amber-400"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 리뷰 섹션 -->
+    <section id="reviews" class="py-20 px-4 sm:px-6 bg-zinc-950/70 border-y border-amber-500/15">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="font-eng text-amber-400 font-semibold text-xs sm:text-sm uppercase">GUEST REVIEWS</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">학생 방문객 리얼 리뷰</h2>
+                <p class="text-zinc-400 mt-3 text-sm sm:text-base">컨트롤피시를 직접 다녀간 학생들의 생생한 후기를 만나보세요.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 리뷰 1 -->
+                <div class="rounded-3xl bg-black border border-amber-500/20 p-6 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1 text-amber-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <span class="text-xs text-amber-300/80 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">단골 학생</span>
+                        </div>
+                        <p class="text-zinc-300 text-sm leading-relaxed mb-6 break-keep">
+                            "인테리어가 호텔 라운지처럼 블랙이랑 골드로 고급스러워서 기분이 좋아요! 무엇보다 한타 때 프레임 드랍이 전혀 없어서 랭크 올리기 최고입니다."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-zinc-900">
+                        <div class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center font-bold text-xs">
+                            김
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-amber-50">김*준 학생</div>
+                            <div class="text-xs text-zinc-500">고등학생 · 주 3회 방문</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 리뷰 2 -->
+                <div class="rounded-3xl bg-black border border-amber-500/20 p-6 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1 text-amber-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <span class="text-xs text-amber-300/80 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">먹거리 추천</span>
+                        </div>
+                        <p class="text-zinc-300 text-sm leading-relaxed mb-6 break-keep">
+                            "치킨마요덮밥이랑 라면 가격도 착한데 퀄리티가 전문점 수준이에요. 학교 끝나고 친구들이랑 배 채우면서 팀 게임하기 딱 좋습니다."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-zinc-900">
+                        <div class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center font-bold text-xs">
+                            이
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-amber-50">이*현 학생</div>
+                            <div class="text-xs text-zinc-500">중학생 · 치킨마요 마니아</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 리뷰 3 -->
+                <div class="rounded-3xl bg-black border border-amber-500/20 p-6 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1 text-amber-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <span class="text-xs text-amber-300/80 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">쾌적한 공간</span>
+                        </div>
+                        <p class="text-zinc-300 text-sm leading-relaxed mb-6 break-keep">
+                            "의자도 편하고 책가방 두는 공간이 따로 있어서 너무 깔끔해요. 소떡소떡 시켜 먹으면서 보이스 채팅하면 시간 가는 줄 모릅니다."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-zinc-900">
+                        <div class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center font-bold text-xs">
+                            박
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-amber-50">박*서 학생</div>
+                            <div class="text-xs text-zinc-500">고등학생 · 5인 팀석 단골</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 문의 섹션 -->
+    <section id="contact" class="py-20 px-4 sm:px-6 bg-black">
+        <div class="max-w-2xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="font-eng text-amber-400 font-semibold text-xs sm:text-sm uppercase">CONCIERGE &amp; CONTACT</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">문의하기</h2>
+                <p class="text-zinc-400 mt-3 text-sm sm:text-base break-keep">
+                    친구들과 단체석 문의, 원하는 게임 설치 요청, 분실물 확인 등 무엇이든 남겨주세요.
+                </p>
+            </div>
+
+            <div class="rounded-3xl bg-zinc-950 border border-amber-500/25 p-6 sm:p-8 shadow-2xl">
+                <form id="inquiry-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="sender-name" class="block text-sm font-semibold text-amber-100 mb-1.5">이름 (또는 닉네임)</label>
+                            <input type="text" id="sender-name" required placeholder="예: 김민준"
+                                class="w-full px-4 py-3.5 rounded-xl bg-black border border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-amber-400 transition">
+                        </div>
+                        <div>
+                            <label for="sender-phone" class="block text-sm font-semibold text-amber-100 mb-1.5">연락처</label>
+                            <input type="tel" id="sender-phone" required placeholder="예: 010-1234-5678"
+                                class="w-full px-4 py-3.5 rounded-xl bg-black border border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-amber-400 transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="inquiry-category" class="block text-sm font-semibold text-amber-100 mb-1.5">문의 유형</label>
+                        <select id="inquiry-category"
+                            class="w-full px-4 py-3.5 rounded-xl bg-black border border-zinc-800 text-white focus:outline-none focus:border-amber-400 transition">
+                            <option value="단체석 문의">친구들과 함께 앉는 단체석 문의</option>
+                            <option value="게임 설치 요청">게임 설치 및 업데이트 요청</option>
+                            <option value="분실물 확인">분실물 확인</option>
+                            <option value="기타 문의">기타 문의</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="inquiry-text" class="block text-sm font-semibold text-amber-100 mb-1.5">문의 내용</label>
+                        <textarea id="inquiry-text" rows="4" required placeholder="궁금한 내용을 자유롭게 적어주세요."
+                            class="w-full px-4 py-3.5 rounded-xl bg-black border border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-amber-400 transition resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-4 rounded-2xl gold-btn text-zinc-950 font-bold text-base transition gold-glow flex items-center justify-center gap-2 active:scale-[0.99]">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        문의 보내기
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-5 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-zinc-400">
+                    <span>빠른 확인이 필요하면 매장으로 바로 전화주세요!</span>
+                    <a href="tel:02-000-0000" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black hover:bg-zinc-900 text-amber-400 font-bold border border-amber-500/30 transition">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        02-000-0000
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="py-10 px-4 bg-black border-t border-amber-500/15 text-center text-zinc-500 text-xs sm:text-sm">
+        <div class="max-w-5xl mx-auto space-y-1.5">
+            <div class="font-display text-lg font-bold text-white">컨트롤<span class="gold-text">피시</span></div>
+            <p class="text-zinc-400">게임 좋아하는 학생들 오세요 · 라면 · 소떡소떡 · 치킨마요덮밥</p>
+            <p class="text-zinc-600 pt-2">© 2026 컨트롤피시. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 알림 메시지 박스 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 w-[90%] max-w-sm">
+        <div class="px-5 py-3.5 rounded-2xl bg-zinc-950/95 border border-amber-400/60 text-amber-50 shadow-2xl backdrop-blur-md flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0"></i>
+            <span id="toast-msg" class="text-sm font-semibold"></span>
+        </div>
+    </div>
+
+    <script>
+        // 아이콘 렌더링
+        lucide.createIcons();
+
+        // 모바일 메뉴 토글
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        menuToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.add('hidden');
+            });
+        });
+
+        // 알림 토스트 표시
+        let toastTimeout;
+        function notify(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2800);
+        }
+
+        // 간식비 계산기 (외부 저장소 미사용)
+        let cart = {};
+
+        function addItem(name, price) {
+            if (!cart[name]) {
+                cart[name] = { count: 0, price: price };
+            }
+            cart[name].count += 1;
+            renderCalc();
+            notify(`${name} (${price.toLocaleString()}원) 담기 완료!`);
+        }
+
+        function clearCalc() {
+            cart = {};
+            renderCalc();
+            notify('계산기가 초기화되었습니다.');
+        }
+
+        function renderCalc() {
+            const listEl = document.getElementById('calc-list');
+            const totalEl = document.getElementById('calc-total');
+            const items = Object.entries(cart);
+
+            if (items.length === 0) {
+                listEl.innerHTML = '메뉴의 <strong class="text-amber-200">[간식비 계산기에 담기]</strong>를 눌러 예상 금액을 확인해 보세요.';
+                totalEl.textContent = '0원';
+                return;
+            }
+
+            let sum = 0;
+            const text = items.map(([name, data]) => {
+                sum += data.count * data.price;
+                return `<span class="text-amber-200 font-bold">${name}</span> ${data.count}개`;
+            }).join(', ');
+
+            listEl.innerHTML = `선택 메뉴: ${text}`;
+            totalEl.textContent = `${sum.toLocaleString()}원`;
+        }
+
+        // 주소 복사
+        function copyAddr() {
+            const addr = document.getElementById('address-text').textContent;
+            const input = document.createElement('input');
+            input.value = addr;
+            document.body.appendChild(input);
+            input.select();
+            try {
+                document.execCommand('copy');
+                notify('주소가 복사되었습니다!');
+            } catch (e) {
+                notify('주소를 직접 선택해 복사해 주세요.');
+            }
+            document.body.removeChild(input);
+        }
+
+        // 문의 폼 제출 처리
+        document.getElementById('inquiry-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const category = document.getElementById('inquiry-category').value;
+            notify(`${name}님의 [${category}]가 접수되었습니다!`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
